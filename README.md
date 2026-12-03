@@ -2,6 +2,23 @@
   <img src="banner.svg" alt="AI Sales Team for Claude Code" width="100%">
 </p>
 
+> **نسخة Grow With Khalaf:** الريبو ده Fork من [AI Sales Team](https://github.com/zubair-trabzada/ai-sales-team-claude) بتاع Zubair Trabzada (رخصة MIT)، وزوّدنا عليه سكيل **`sales-leadgen-rings`**: بتطلّع ليستة عملاء محتملين حلقة حلقة، من الأماكن الأبعد للأقرب، وكل ليد معاه رقم الحجز الرسمي ومصدره ودرجة الثقة فيه. احنا مش تبع صاحب الريبو الأصلي.
+
+### سكيل الحلقات (`sales-leadgen-rings`)
+
+**التسطيب:** نفس أمر التسطيب اللي تحت بيسطّب السكيلز كلها ومعاها السكيل دي.
+
+**أول تشغيل:**
+1. في فولدر المشروع بتاعك اعمل `leadgen/<اسم-العميل>/`.
+2. انسخ فيه `~/.claude/skills/sales-leadgen-rings/examples/hotels-ksa/config.example.json` باسم `config.json`، وغيّر فيه العميل والـ ICP والمستبعد والحلقات والمناطق.
+3. افتح Claude Code في فولدر المشروع وقوله: «جيب ليدز أكتر» أو «كمّل الحلقة الجاية».
+
+**بتعمل إيه في كل تشغيل:** بتاخد المناطق اللي لسه ما اتعملتش من أبعد حلقة، وبتشغّل وكيل لكل منطقة يدوّر على الأماكن، وبعدها وكلاء تانيين يجيبوا الأرقام. وبعدين بتدمج كله في شيت واحد CSV وExcel: بتشيل المكرر، وبتظبط كل رقم لشكل `+966…`، وبتقسّم الليدز A وB وC.
+
+**القواعد:** ممنوع تأليف أي اسم أو رقم، واللي مش معروف بيتكتب «?». ورقم الحجز يكون بتاع المكان نفسه، مش رقم موظف ولا كول سنتر موقع حجز.
+
+---
+
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/install-one--liner-blue?style=for-the-badge" alt="Install"></a>
   <a href="#commands"><img src="https://img.shields.io/badge/14_skills-ready-8b5cf6?style=for-the-badge" alt="14 Skills"></a>
@@ -47,13 +64,13 @@ Full analysis saved to PROSPECT-ANALYSIS.md
 ### One-Command Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/zubair-trabzada/ai-sales-team-claude/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/mohamedkhalafalla/gwk-ai-sales-team/main/install.sh | bash
 ```
 
 ### Manual Install
 
 ```bash
-git clone https://github.com/zubair-trabzada/ai-sales-team-claude.git
+git clone https://github.com/mohamedkhalafalla/gwk-ai-sales-team.git
 cd ai-sales-team-claude
 ./install.sh
 ```
@@ -493,7 +510,7 @@ ai-sales-team-claude/
 ./uninstall.sh
 
 # Or remotely
-curl -fsSL https://raw.githubusercontent.com/zubair-trabzada/ai-sales-team-claude/main/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/mohamedkhalafalla/gwk-ai-sales-team/main/uninstall.sh | bash
 ```
 
 Removes all skills, agents, scripts, and templates from `~/.claude/`. Python packages are not removed.

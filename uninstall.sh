@@ -34,6 +34,7 @@ SKILLS=(
     sales-competitors
     sales-report
     sales-report-pdf
+    sales-leadgen-rings
 )
 
 echo -e "${BLUE}Removing skills...${NC}"

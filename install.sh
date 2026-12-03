@@ -25,7 +25,7 @@ echo ""
 # ---------------------------------------------------------------------------
 # Detect script directory (handle both local and curl | bash)
 # ---------------------------------------------------------------------------
-GITHUB_REPO="zubair-trabzada/ai-sales-team-claude"
+GITHUB_REPO="mohamedkhalafalla/gwk-ai-sales-team"
 TEMP_DIR=""
 
 if [ -n "${BASH_SOURCE[0]}" ] && [ "${BASH_SOURCE[0]}" != "bash" ]; then
@@ -121,6 +121,16 @@ for skill in "${SKILLS[@]}"; do
         echo -e "  ${YELLOW}⚠${NC} $skill (not found in source)"
     fi
 done
+
+# ---------------------------------------------------------------------------
+# Ring lead generation skill (added in the Grow With Khalaf fork): whole folder
+# ---------------------------------------------------------------------------
+if [ -f "$SOURCE_DIR/skills/sales-leadgen-rings/SKILL.md" ]; then
+    rm -rf "$SKILLS_DIR/sales-leadgen-rings"
+    cp -R "$SOURCE_DIR/skills/sales-leadgen-rings" "$SKILLS_DIR/sales-leadgen-rings"
+    echo -e "  ${GREEN}✓${NC} sales-leadgen-rings"
+    INSTALL_COUNT=$((INSTALL_COUNT + 1))
+fi
 
 # ---------------------------------------------------------------------------
 # Install 5 agents
