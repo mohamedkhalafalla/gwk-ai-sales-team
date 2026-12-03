@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليدز بأرقام حقيقية | Grow With Khalaf</title>
+<meta name="description" content="سكيل لـ Claude Code بتطلّع ليستة عملاء محتملين حلقة حلقة، من الأبعد للأقرب، وكل ليد معاه رقم الحجز ومصدره ودرجة الثقة فيه.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ليدز بأرقام حقيقية: سكيل الحلقات لـ Claude Code">
+<meta property="og:description" content="ليستة عملاء منطقة منطقة، وكل رقم بمصدره. مجانية.">
+<meta property="og:image" content="https://mohamedkhalafalla.github.io/gwk-ai-sales-team/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00273C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #00273C;
+  --navy-2: #0A3550;
+  --cyan: #16ECED;
+  --ice: #D2FFFF;
+  --orange: #FF660F;
+  --peach: #FAD9C6;
+  --white: #FFFFFF;
+  --ink: #00273C;
+  --muted: #48606E;
+  --line: #DCE6EA;
+  --soft: #F4FAFB;
+  --radius: 16px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: clip; }
+body {
+  margin: 0;
+  font-family: 'Cairo', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 18px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; }
+bdi, .en { unicode-bidi: isolate; }
+code { font-family: var(--mono); font-size: .85em; background: var(--ice); color: var(--navy); padding: 1px 7px; border-radius: 6px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+/* ---------- top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(0, 39, 60, .96); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(22, 236, 237, .14); }
+.topbar .in { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font-weight: 900; direction: ltr; letter-spacing: .2px; }
+.brand .dot { width: 30px; height: 30px; border-radius: 9px; background: var(--cyan); color: var(--navy); display: grid; place-items: center; font-size: 15px; font-weight: 900; }
+.brand b { color: var(--cyan); }
+.btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 26px; font-weight: 800; font-size: 17px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; transition: transform .15s ease, box-shadow .15s ease; white-space: nowrap; }
+.btn:hover { transform: translateY(-1px); }
+.btn-cyan { background: var(--cyan); color: var(--navy); box-shadow: 0 0 34px rgba(22, 236, 237, .35); }
+.btn-ghost { background: transparent; color: var(--white); border: 1.5px solid rgba(255, 255, 255, .35); }
+.btn-navy { background: var(--navy); color: var(--white); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.topbar .btn { padding: 9px 20px; font-size: 15px; }
+
+/* ---------- hero ---------- */
+.hero {
+  background:
+    radial-gradient(rgba(255, 255, 255, .07) 2px, transparent 2px) 0 0 / 44px 44px,
+    radial-gradient(circle at 8% 4%, rgba(22, 236, 237, .24) 0%, transparent 42%),
+    var(--navy);
+  color: var(--white);
+  overflow: hidden;
+}
+.hero .in { max-width: 1180px; margin: 0 auto; padding: 44px 20px 0; display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; align-items: end; }
+.crumbs { font-size: 15px; color: rgba(255, 255, 255, .6); margin-bottom: 18px; }
+.crumbs span { margin: 0 6px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--cyan); letter-spacing: .5px; border: 1px solid rgba(22, 236, 237, .4); border-radius: 999px; padding: 4px 14px; }
+.hero h1 { font-size: clamp(36px, 5.4vw, 62px); line-height: 1.3; font-weight: 900; margin: 18px 0 14px; }
+.hero h1 .hl { color: var(--orange); }
+.hero .lead { font-size: clamp(18px, 2vw, 22px); color: rgba(255, 255, 255, .82); margin: 0 0 26px; max-width: 640px; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.byline { display: flex; align-items: center; gap: 12px; padding-bottom: 44px; font-size: 15px; color: rgba(255, 255, 255, .7); }
+.byline .av { width: 44px; height: 44px; border-radius: 50%; background: var(--cyan); color: var(--navy); display: grid; place-items: center; font-weight: 900; font-size: 18px; }
+.byline strong { display: block; color: var(--white); font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 4px; }
+.facts span::before { content: "✓"; color: var(--cyan); font-weight: 900; margin-left: 6px; }
+.hero-art { position: relative; align-self: end; display: flex; justify-content: center; min-height: 420px; }
+.hero-art img.me { width: min(420px, 100%); display: block; filter: drop-shadow(0 0 32px rgba(22, 236, 237, .35)); position: relative; z-index: 1; }
+.logos { position: absolute; top: 18px; inset-inline: 0; display: flex; justify-content: center; align-items: center; gap: 0; direction: ltr; z-index: 2; }
+.tile { width: 76px; height: 76px; border-radius: 20px; background: var(--white); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.tile img { width: 62%; height: 62%; }
+.link-line { width: 74px; height: 6px; background: repeating-linear-gradient(90deg, var(--cyan) 0 12px, transparent 12px 22px); border-radius: 4px; }
+
+/* ---------- layout ---------- */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 48px 20px 30px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 56px; }
+article { min-width: 0; max-width: 780px; }
+aside.toc { position: sticky; top: 90px; align-self: start; font-size: 15px; line-height: 1.6; }
+.toc h4 { font-size: 13px; letter-spacing: .6px; color: var(--muted); margin: 0 0 10px; font-weight: 800; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-right: 2px solid var(--line); }
+.toc li a { display: block; padding: 6px 14px; text-decoration: none; color: var(--muted); border-right: 2px solid transparent; margin-right: -2px; }
+.toc li a:hover { color: var(--navy); }
+.toc li a.on { color: var(--navy); font-weight: 800; border-right-color: var(--orange); }
+.toc-mobile { display: none; }
+
+article h2 { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.4; font-weight: 900; margin: 64px 0 14px; }
+article h2:first-of-type { margin-top: 8px; }
+article h2 .n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--navy); color: var(--cyan); font-size: 20px; margin-left: 10px; vertical-align: 4px; }
+article h3 { font-size: 21px; font-weight: 800; margin: 34px 0 8px; }
+article p { margin: 0 0 16px; }
+article ul { padding-right: 22px; margin: 0 0 16px; }
+article li { margin-bottom: 6px; }
+.big { font-size: 20px; }
+.hl { color: var(--orange); }
+
+/* ---------- callouts ---------- */
+.callout { border-radius: var(--radius); padding: 20px 24px; margin: 24px 0; }
+.callout .label { font-size: 13px; font-weight: 900; letter-spacing: .6px; margin-bottom: 4px; display: block; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.warn { background: var(--peach); }
+.callout.warn .label { color: #B8430A; }
+.callout.tip { background: var(--ice); }
+.callout.tip .label { color: var(--navy); }
+.callout.dark { background: var(--navy); color: var(--white); }
+.callout.dark .label { color: var(--cyan); }
+
+/* ---------- tables ---------- */
+.tbl { overflow-x: auto; margin: 18px 0 26px; border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.7; }
+th { background: var(--navy); color: var(--white); text-align: right; font-weight: 800; font-size: 13px; letter-spacing: .5px; padding: 12px 16px; white-space: nowrap; }
+td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: var(--soft); }
+.agent { display: inline-block; direction: ltr; unicode-bidi: isolate; font-weight: 800; background: var(--ice); color: var(--navy); padding: 2px 10px; border-radius: 8px; white-space: nowrap; font-size: 15px; }
+.gloss { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.pts { font-weight: 900; color: var(--orange); font-size: 20px; text-align: center; }
+.num { font-weight: 900; color: var(--orange); }
+.group-title { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; margin: 28px 0 0; }
+.group-title::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--cyan); box-shadow: 0 0 0 4px var(--ice); }
+
+/* ---------- prompt + code ---------- */
+.prompt { border: 1.5px solid var(--navy); border-radius: var(--radius); margin: 18px 0 26px; overflow: hidden; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--navy); color: var(--white); padding: 10px 14px 10px 10px; }
+.prompt-head .t { font-weight: 800; font-size: 15px; }
+.prompt-head .t small { color: var(--cyan); font-size: 12px; letter-spacing: .6px; margin-left: 8px; }
+.copy { font-family: inherit; font-weight: 800; font-size: 14px; background: var(--cyan); color: var(--navy); border: 0; border-radius: 999px; padding: 6px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.copy.done { background: var(--white); }
+.prompt pre { margin: 0; padding: 18px 20px; white-space: pre-wrap; word-break: break-word; font-family: 'Cairo', sans-serif; font-size: 16px; line-height: 1.9; background: var(--soft); unicode-bidi: plaintext; }
+.prompt pre .ph { background: var(--peach); border-radius: 5px; padding: 0 4px; font-weight: 700; }
+.code { background: #001B2A; border-radius: var(--radius); margin: 14px 0 22px; overflow: hidden; }
+.code .prompt-head { background: #00121C; }
+.code pre { margin: 0; padding: 16px 20px; color: var(--ice); font-family: var(--mono); font-size: 15px; line-height: 1.8; direction: ltr; text-align: left; overflow-x: auto; white-space: pre; }
+.code pre .c { color: #6E8C99; }
+
+/* ---------- install tabs ---------- */
+.tabs { display: flex; gap: 6px; background: var(--soft); border: 1px solid var(--line); padding: 6px; border-radius: 999px; width: fit-content; max-width: 100%; margin: 18px 0 8px; }
+.tabs button { font-family: inherit; font-size: 16px; font-weight: 800; border: 0; background: transparent; color: var(--muted); padding: 8px 20px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.tabs button[aria-selected="true"] { background: var(--navy); color: var(--white); }
+.panel[hidden] { display: none; }
+.steps { counter-reset: s; list-style: none; padding: 0 !important; margin: 18px 0 !important; }
+.steps > li { counter-increment: s; position: relative; padding: 2px 52px 14px 0; margin: 0 !important; }
+.steps > li::before { content: counter(s); position: absolute; right: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--ice); color: var(--navy); font-weight: 900; display: grid; place-items: center; font-size: 17px; }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; right: 17px; top: 40px; bottom: 4px; width: 2px; background: var(--line); }
+.download { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; background: var(--navy); color: var(--white); border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; }
+.download .meta { font-size: 15px; color: rgba(255, 255, 255, .72); line-height: 1.6; }
+.download .meta strong { color: var(--white); font-size: 17px; display: block; direction: ltr; text-align: right; }
+
+/* ---------- agents cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--white); }
+.card .agent { margin-bottom: 6px; }
+a.card { display: block; text-decoration: none; color: inherit; transition: border-color .15s ease; }
+a.card:hover { border-color: var(--navy); }
+.card p { margin: 0; font-size: 15.5px; line-height: 1.75; color: #1D3B4B; }
+
+/* ---------- footer ---------- */
+.end {
+  background:
+    radial-gradient(rgba(255, 255, 255, .07) 2px, transparent 2px) 0 0 / 44px 44px,
+    radial-gradient(circle at 92% 0%, rgba(22, 236, 237, .22) 0%, transparent 40%),
+    var(--navy);
+  color: var(--white); margin-top: 40px;
+}
+.end .in { max-width: 1180px; margin: 0 auto; padding: 56px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.end h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 900; margin: 0 0 6px; line-height: 1.4; }
+.end p { margin: 0; color: rgba(255, 255, 255, .75); }
+.end .row { display: flex; flex-wrap: wrap; gap: 12px; }
+.foot { text-align: center; font-size: 14px; color: rgba(255, 255, 255, .55); padding: 18px 20px 26px; border-top: 1px solid rgba(255, 255, 255, .08); direction: ltr; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .wrap { grid-template-columns: 1fr; gap: 0; padding-top: 28px; }
+  aside.toc { display: none; }
+  .toc-mobile { display: block; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 18px; margin-bottom: 26px; background: var(--soft); }
+  .toc-mobile summary { cursor: pointer; font-weight: 800; padding: 10px 0; }
+  .toc-mobile ol { margin: 0 0 12px; padding-right: 22px; font-size: 16px; line-height: 1.9; }
+  .toc-mobile a { text-decoration: none; color: var(--navy); }
+  .hero .in { grid-template-columns: 1fr; padding-top: 28px; }
+  .hero-art { min-height: 0; order: -1; display: none; }
+  .byline { padding-bottom: 36px; }
+}
+/* On phones every table row becomes a card, so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  .tbl { border: 0; border-radius: 0; overflow: visible; }
+  .tbl table, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+  .tbl thead { display: none; }
+  .tbl tr { border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; background: var(--white) !important; }
+  .tbl tr td { background: none !important; border: 0; padding: 3px 0; }
+  .tbl td:first-child { font-weight: 700; }
+  .tbl td[data-l]:not(:first-child):not(:nth-child(2))::before { content: attr(data-l) ": "; color: var(--muted); font-size: 13px; font-weight: 800; }
+  .tbl td.pts { display: inline-block; width: auto; font-size: 17px; text-align: right; }
+  .tbl td.pts::after { content: " نقطة"; font-size: 13px; color: var(--muted); }
+  .tbl tr:has(td.pts) td:first-child { display: inline-block; width: auto; margin-left: 10px; }
+  .gloss { display: inline; margin: 0 8px 0 0; }
+}
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .topbar .btn { display: none; }
+  .hero .ctas .btn { width: 100%; justify-content: center; }
+  .callout { padding: 16px 18px; }
+  td, th { padding: 11px 12px; }
+  table { font-size: 15px; }
+  .tabs { width: 100%; }
+  .tabs button { flex: 1; padding: 8px 10px; font-size: 15px; }
+  .steps > li { padding-right: 46px; }
+}
+
+
+
+/* ---------- this page ---------- */
+.hero-art { align-self: center; min-height: 0; display: grid; place-items: center; }
+.rings-art { position: relative; width: 300px; height: 300px; }
+.rings-art i { position: absolute; border-radius: 50%; border: 3px dashed rgba(255, 255, 255, .28); }
+.rings-art i:nth-child(1) { inset: 0; border: 4px solid var(--cyan); box-shadow: 0 0 40px rgba(22, 236, 237, .35); }
+.rings-art i:nth-child(2) { inset: 50px; }
+.rings-art i:nth-child(3) { inset: 100px; }
+.rings-art span { position: absolute; inset: 122px; border-radius: 50%; background: var(--white); color: var(--navy); font-weight: 900; font-size: 13px; display: grid; place-items: center; }
+.card.tool { display: flex; flex-direction: column; gap: 8px; }
+.card.tool img { height: 40px; width: auto; max-width: 150px; object-fit: contain; align-self: flex-start; }
+.card.tool .agent { align-self: flex-start; }
+.rings { display: grid; gap: 10px; margin: 18px 0; }
+.ring { display: flex; gap: 16px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: var(--white); }
+.ring .n { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 20px; background: var(--ice); color: var(--navy); }
+.ring.r1 .n { background: var(--orange); color: var(--white); }
+.ring p { margin: 2px 0 0; }
+.steps > li .code, .steps > li .prompt { margin: 10px 0 12px; }
+.code .prompt-head .t { font-family: 'Cairo', sans-serif; }
+.code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+article a { color: var(--navy); text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 860px) { .hero-art { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="#top"><span class="dot">G</span><span>Grow With <b>Khalaf</b></span></a>
+    <a class="btn btn-cyan" href="https://github.com/mohamedkhalafalla/gwk-ai-sales-team">الريبو على GitHub</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="in">
+    <div>
+      <div class="crumbs">موارد<span>/</span>Claude Skills<span>/</span>Lead Generation</div>
+      <span class="eyebrow">Skill واحدة · حلقة حلقة · كل ليد برقمه</span>
+      <h1>ليدز <span class="hl">بأرقام حقيقية</span></h1>
+      <p class="lead">سكيل لـ Claude Code بتطلّع ليستة عملاء محتملين منطقة منطقة، من الأماكن الأبعد للأقرب. كل ليد معاه رقم الحجز الرسمي، ومصدر الرقم، ودرجة الثقة فيه، ومتقسّمين A و B و C وجاهزين للمكالمات.</p>
+      <div class="ctas">
+        <a class="btn btn-cyan" href="#install">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          سطّبها في دقيقة
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/mohamedkhalafalla/gwk-ai-sales-team">الكود على GitHub</a>
+      </div>
+      <div class="byline">
+        <div class="av">K</div>
+        <div>
+          <strong>من ريل «3,000 عميل فنادق بسكيل واحدة»</strong>
+          <div class="facts"><span>مجانية</span><span>CSV و Excel</span><span>ممنوع تأليف أي رقم</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="rings-art"><i></i><i></i><i></i><span>المدينة</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <article>
+
+    <details class="toc-mobile">
+      <summary>في الصفحة دي</summary>
+      <ol data-toc></ol>
+    </details>
+
+    <h2 id="what">بتعمل إيه</h2>
+    <p>انت بتكتب العميل المثالي مرة واحدة: نوع المكان، وحجمه، وإيه اللي يخليه مناسب، وإيه اللي يتشال. وبعدها كل مرة تقول لـ Claude «جيب ليدز أكتر»، هو بياخد المناطق اللي عليها الدور ويشغّل وكيل لكل منطقة، ويرجعلك بشيت فيه الجديد بس.</p>
+    <div class="cards"><div class="card tool"><img src="assets/logos/claude-color.svg" alt="" loading="lazy"><span class="agent">Claude Code</span><p>بيشغّل الوكلاء ويدمج النتايج</p></div><div class="card tool"><img src="assets/logos/booking.svg" alt="" loading="lazy"><span class="agent">Booking</span><p>أسماء الأماكن وعدد الوحدات</p></div><div class="card tool"><img src="assets/logos/gathern.png" alt="" loading="lazy"><span class="agent">Gathern</span><p>الشاليهات والاستراحات</p></div><div class="card tool"><img src="assets/logos/instagram.svg" alt="" loading="lazy"><span class="agent">Instagram</span><p>الحسابات الرسمية ورقم الحجز</p></div></div>
+
+    <h2 id="rings">ليه حلقات</h2>
+    <p>بنبدأ من الأماكن البعيدة عن المدن الكبيرة لأن محدش بيكلّمهم، وبعدين كل حلقة بتقرّب خطوة. كل حلقة متقسمة لمناطق صغيرة، وكل منطقة فيها من 4 لـ7 مدن أو قرى، عشان الوكيل يقدر يغطيها كويس.</p>
+    <div class="rings"><div class="ring r1"><span class="n">1</span><div><b>الأبعد</b><p>قرى وواحات وسواحل بعيدة عن المدن الكبيرة. المنافسة فيها أقل.</p></div></div><div class="ring r2"><span class="n">2</span><div><b>أقرب بخطوة</b><p>بلدات ومدن صغيرة ومقرات محافظات.</p></div></div><div class="ring r3"><span class="n">3</span><div><b>أطراف المدن</b><p>أرياف وأطراف الرياض وجدة والخبر وغيرها.</p></div></div></div>
+
+    <h2 id="install">التسطيب</h2>
+    <p>محتاج <a href="https://claude.com/claude-code">Claude Code</a> متسطّب على جهازك. الأمر ده بيسطّب فريق المبيعات كله، ومعاه سكيل الحلقات:</p>
+    <div class="code"><div class="prompt-head"><span class="t">Terminal</span><button class="copy">انسخ</button></div><pre>curl -fsSL https://raw.githubusercontent.com/mohamedkhalafalla/gwk-ai-sales-team/main/install.sh | bash</pre></div>
+    <p>أو من الكود نفسه:</p>
+    <div class="code"><div class="prompt-head"><span class="t">Terminal</span><button class="copy">انسخ</button></div><pre>git clone https://github.com/mohamedkhalafalla/gwk-ai-sales-team.git
+cd gwk-ai-sales-team &amp;&amp; bash install.sh</pre></div>
+
+    <h2 id="first-run">أول تشغيل</h2>
+    <ol class="steps">
+      <li><b>اعمل فولدر للعميل</b> جوه فولدر المشروع بتاعك:
+        <div class="code"><div class="prompt-head"><span class="t">Terminal</span><button class="copy">انسخ</button></div><pre>mkdir -p leadgen/my-client</pre></div>
+      </li>
+      <li><b>انسخ المثال</b> وعدّل فيه اسم العميل، والعميل المثالي، والمستبعد، والحلقات والمناطق:
+        <div class="code"><div class="prompt-head"><span class="t">Terminal</span><button class="copy">انسخ</button></div><pre>cp ~/.claude/skills/sales-leadgen-rings/examples/hotels-ksa/config.example.json leadgen/my-client/config.json</pre></div>
+      </li>
+      <li><b>افتح Claude Code</b> في فولدر المشروع واطلب الليدز:
+        <div class="code"><div class="prompt-head"><span class="t">Terminal</span><button class="copy">انسخ</button></div><pre>claude</pre></div>
+        <div class="prompt"><div class="prompt-head"><span class="t">برومبت · Claude Code</span><button class="copy">انسخ</button></div><pre>جيب ليدز أكتر للعميل my-client</pre></div>
+      </li>
+      <li><b>كمّل بعدين</b> بنفس الطريقة. السكيل فاكرة المناطق اللي خلصت، فكل مرة بتاخد اللي عليه الدور:
+        <div class="prompt"><div class="prompt-head"><span class="t">برومبت · Claude Code</span><button class="copy">انسخ</button></div><pre>كمّل الحلقة الجاية</pre></div>
+      </li>
+    </ol>
+
+    <h3>شكل ملف الإعدادات</h3>
+    <div class="code"><div class="prompt-head"><span class="t">leadgen/my-client/config.json (مختصر)</span><button class="copy">انسخ</button></div><pre>{
+  &quot;client&quot;: &quot;YOUR-COMPANY&quot;,
+  &quot;master_csv&quot;: &quot;YOUR-COMPANY-LEADS.csv&quot;,
+  &quot;country_code&quot;: &quot;966&quot;,
+  &quot;target&quot;: &quot;منتجعات وشاليهات فيها مسطحات خضراء&quot;,
+  &quot;size_rule&quot;: &quot;المثالي من 15 لـ80 وحدة&quot;,
+  &quot;exclude&quot;: [&quot;سلاسل الفنادق العالمية&quot;, &quot;وحدة واحدة&quot;],
+  &quot;rings&quot;: [ { &quot;ring&quot;: 1, &quot;areas&quot;: [ { &quot;id&quot;: &quot;tabuk-coast&quot;, &quot;places&quot;: [&quot;أملج&quot;, &quot;الوجه&quot;, &quot;ضباء&quot;], &quot;status&quot;: &quot;pending&quot; } ] } ]
+}</pre></div>
+
+    <h2 id="run">كل تشغيل بيعدّي بإيه</h2>
+    <div class="tbl"><table><thead><tr><th>الخطوة</th><th>اللي بيحصل</th></tr></thead><tbody><tr><td>1. التخطيط</td><td>بياخد أول 5 مناطق لسه ما اتعملتش، من أبعد حلقة</td></tr><tr><td>2. البحث</td><td>وكيل لكل منطقة بيدوّر في WebSearch و Booking و Gathern والانستجرام</td></tr><tr><td>3. الدمج</td><td>بيشيل أي مكان موجود قبل كده في الليستة، ويعلّم المنطقة إنها خلصت</td></tr><tr><td>4. الأرقام</td><td>وكلاء تانيين بيجيبوا رقم الحجز لكل مكان، ومعاه المصدر ودرجة الثقة</td></tr><tr><td>5. الخرايط</td><td>اللي ملقاش ليه رقم، بيفتح صفحته على الخريطة ويقرا الرقم منها</td></tr><tr><td>6. التقرير</td><td>شيت CSV و Excel، وملخص: كام جديد، وكام معاه رقم، والمناطق الجاية</td></tr></tbody></table></div>
+
+    <h2 id="output">الشيت اللي بيطلع</h2>
+    <div class="tbl"><table><thead><tr><th>العمود</th><th>فيه إيه</th></tr></thead><tbody><tr><td>الأولوية</td><td><b>A</b> مناسب ومؤكد · <b>B</b> مناسب والحجم مش معروف · <b>C</b> يتأكد في المكالمة</td></tr><tr><td>الاسم، المنطقة، المدينة، النوع</td><td>بيانات المكان</td></tr><tr><td>عدد الوحدات، مساحات خضراء</td><td>اللي بيحدد هو مناسب ولا لأ</td></tr><tr><td>هاتف، واتساب</td><td>بشكل <code dir="ltr">+9665XXXXXXXX</code> بس</td></tr><tr><td>مصدر الرقم، ثقة الرقم</td><td>لينك الصفحة اللي الرقم اتاخد منها، و عالية / متوسطة / منخفضة</td></tr></tbody></table></div>
+
+    <h2 id="rules">القواعد</h2>
+    <div class="callout warn">
+      <span class="label">ممنوع التأليف</span>
+      <p>أي اسم أو رقم مش متشاف في صفحة بيتكتب «?». ورقم الحجز لازم يكون بتاع المكان نفسه، مش رقم موظف ولا كول سنتر موقع حجز.</p>
+    </div>
+    <ul>
+      <li>كل رقم ليه لينك مصدره ودرجة ثقة.</li>
+      <li>الأرقام المكررة بين مكانين بتتعلّم عشان تتأكد منها.</li>
+      <li>كل عميل ليه ملف إعدادات وشيت لوحده، ومحدش بيكتب على ملفات التاني.</li>
+      <li>لو ظهر CAPTCHA، الوكيل مش بيحاول يحلّه، بيروح لمصدر تاني.</li>
+    </ul>
+
+    <h2 id="fix">لو حاجة وقفت</h2>
+    <div class="tbl"><table><thead><tr><th>المشكلة</th><th>الحل</th></tr></thead><tbody><tr><td>السكيل مش ظاهرة في Claude Code</td><td>شغّل <code>install.sh</code> تاني، وافتح Claude Code من جديد</td></tr><tr><td>مفيش ملف Excel</td><td>السكيل بتعمل CSV على طول. للـ Excel شغّل: <code dir="ltr">pip3 install openpyxl</code></td></tr><tr><td>«كل المناطق خلصت»</td><td>زوّد حلقة أو مناطق جديدة في <code>config.json</code> بـ <code dir="ltr">"status": "pending"</code></td></tr><tr><td>البحث وقف في النص</td><td>فيه حد لعدد عمليات البحث في المرة الواحدة. قول «كمّل» وهو يكمّل من مكانه</td></tr></tbody></table></div>
+
+    <div class="callout tip">
+      <span class="label">الريبو الأصلي</span>
+      <p>الريبو ده Fork من <a href="https://github.com/zubair-trabzada/ai-sales-team-claude">AI Sales Team</a> بتاع Zubair Trabzada (رخصة MIT)، وفيه 14 سكيل مبيعات تانيين: research، و qualify، و outreach، و proposal… احنا زوّدنا سكيل الحلقات بس، ومش تبع صاحب الريبو.</p>
+    </div>
+
+  </article>
+
+  <aside class="toc">
+    <h4>في الصفحة دي</h4>
+    <ol data-toc></ol>
+  </aside>
+</div>
+
+<section class="end">
+  <div class="in">
+    <div>
+      <h3>الكود كله على GitHub</h3>
+      <p>ببلاش، ورخصته MIT.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cyan" href="https://github.com/mohamedkhalafalla/gwk-ai-sales-team">افتح الريبو</a>
+      <a class="btn btn-ghost" href="https://github.com/mohamedkhalafalla/gwk-ai-sales-team/archive/refs/heads/main.zip">نزّله ZIP</a>
+    </div>
+  </div>
+  <div class="foot">Guide © 2026 Grow With Khalaf · AI Sales Team © Zubair Trabzada (MIT) · Claude, Booking, Gathern and Instagram belong to their owners</div>
+</section>
+<script>
+// Table of contents, built from the h2s so the two copies never drift.
+const heads = [...document.querySelectorAll('article h2[id]')];
+document.querySelectorAll('[data-toc]').forEach(list => {
+  heads.forEach(h => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent.trim();
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+});
+const tocLinks = [...document.querySelectorAll('aside.toc a')];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    tocLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  });
+}, {rootMargin: '-90px 0px -70% 0px'});
+heads.forEach(h => spy.observe(h));
+
+// Label each cell with its column header, for the stacked phone layout.
+document.querySelectorAll('.tbl table').forEach(t => {
+  const labels = [...t.querySelectorAll('thead th')].map(th => th.textContent);
+  t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => td.dataset.l = labels[i]));
+});
+
+// Install tabs.
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute('aria-selected', on);
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+}));
+
+// Copy buttons copy the plain text of the block below them (rule tags left out).
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  let text = b.dataset.text;
+  if (!text) {
+    const box = b.closest('.prompt, .code, .email');
+    const src = box.querySelector('pre, .body').cloneNode(true);
+    src.querySelectorAll('.tag').forEach(t => t.remove());
+    text = src.matches('pre') ? src.innerText : [...src.querySelectorAll('p')].map(p => p.textContent.trim()).join('\n\n');
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = Object.assign(document.createElement('textarea'), {value: text});
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  b.textContent = 'اتنسخ ✓'; b.classList.add('done');
+  setTimeout(() => { b.textContent = 'انسخ'; b.classList.remove('done'); }, 1600);
+}));
+</script>
+</body>
+</html>

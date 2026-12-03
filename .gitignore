@@ -27,3 +27,6 @@ venv/
 *.swp
 *.swo
 .DS_Store
+
+# Guide page source (docs/ is the built page)
+.build/
